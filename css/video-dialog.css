@@ -74,3 +74,114 @@
     border-color: var(--color-gold);
     color: var(--color-gold);
 }
+
+.lecturer-more {
+    margin-top: 12px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.lecturer-more:hover,
+.lecturer-more:focus-visible {
+    border-color: var(--color-gold);
+    background: rgba(212, 175, 55, 0.08);
+}
+
+.lecturer-more:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+}
+
+.info-dialog {
+    margin: auto;
+    width: min(720px, 92vw);
+    max-height: 88vh;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.info-dialog::backdrop {
+    background: rgba(5, 5, 10, 0.88);
+}
+
+.info-dialog .video-dialog-close {
+    position: sticky;
+    top: 10px;
+    margin: 10px 10px -50px auto;
+}
+
+.info-dialog-media {
+    margin: 0;
+}
+
+.info-dialog-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.info-dialog-media figcaption {
+    padding: 6px 24px 0;
+    font-size: 11px;
+    color: var(--color-text-dim);
+    text-align: right;
+}
+
+.info-dialog-body {
+    padding: 20px 32px 32px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+}
+
+.info-dialog-body h3 {
+    margin-bottom: 16px;
+    font-size: 26px;
+    line-height: 1.25;
+    color: var(--color-gold);
+}
+
+.info-dialog-body p + p,
+.info-dialog-body ul + p {
+    margin-top: 12px;
+}
+
+.info-dialog-body ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.info-dialog-body li + li {
+    margin-top: 4px;
+}
+
+.info-dialog-sign {
+    font-style: italic;
+    color: var(--color-text);
+}
+
+@media (max-width: 480px) {
+    .info-dialog-body {
+        padding: 16px 20px 24px;
+    }
+
+    .info-dialog-body h3 {
+        font-size: 22px;
+    }
+}
