@@ -1203,3 +1203,99 @@ html {
         max-width: 100%;
     }
 }
+
+.prize-grand {
+    max-width: 560px;
+    margin: 0 auto 28px;
+    padding: 32px 24px;
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.prize-grand-name {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    color: var(--color-text);
+}
+
+.prize-grand-amount {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 12vw, 84px);
+    line-height: 1;
+    color: var(--color-gold);
+}
+
+.prize-grand-note {
+    font-size: 15px;
+    color: var(--color-text-muted);
+}
+
+.prize-categories {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.prize-category {
+    background: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    text-align: center;
+}
+
+.prize-category h3 {
+    font-family: var(--font-heading);
+    font-size: 21px;
+    color: var(--color-gold-light);
+    margin-bottom: 14px;
+}
+
+.prize-places {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.prize-places li {
+    padding: 10px 0;
+    font-size: 16px;
+    color: var(--color-text);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.prize-places li:first-child {
+    border-top: 0;
+}
+
+.prize-rules {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.prize-rules a {
+    color: var(--color-gold);
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-block;
+    padding: 6px 4px;
+}
+
+.prize-rules a:hover,
+.prize-rules a:focus-visible {
+    color: var(--color-gold-light);
+}
+
+@media (max-width: 600px) {
+    .prize-categories {
+        grid-template-columns: 1fr;
+    }
+}
