@@ -1299,3 +1299,32 @@ html {
         grid-template-columns: 1fr;
     }
 }
+
+.hero-prize {
+    display: inline-block;
+    margin: 4px auto 28px;
+    padding: 10px 22px;
+    border: 1px solid var(--color-gold);
+    border-radius: 999px;
+    background: rgba(10, 10, 11, 0.6);
+    color: var(--color-gold-light);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-prize:hover,
+.hero-prize:focus-visible {
+    background: var(--color-gold);
+    color: var(--color-bg);
+}
+
+@media (max-width: 600px) {
+    .hero-prize {
+        font-size: 14px;
+        padding: 9px 16px;
+        border-radius: 22px;
+        text-wrap: balance;
+    }
+}
