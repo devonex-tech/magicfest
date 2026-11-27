@@ -1328,3 +1328,7 @@ html {
         text-wrap: balance;
     }
 }
+
+.hero {
+    padding: 124px 0 64px;
+}
