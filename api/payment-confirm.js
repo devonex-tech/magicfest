@@ -26,6 +26,7 @@
 import { neon } from '@neondatabase/serverless';
 import { timingSafeEqual } from 'node:crypto';
 import { brevoDate, markPaidInBrevo } from './_brevo.js';
+import { notifyOrganizer } from './_notify.js';
 
 const STRIPE_API = 'https://api.stripe.com/v1';
 const DAYS_BACK = 30;
@@ -106,19 +107,36 @@ function readSession(session) {
 // Randul deja legat de ALTA sesiune nu e atins (om inscris de doua ori).
 async function markPaidInDb(sql, p) {
   const rows = await sql`
-    UPDATE registrations
+    WITH target AS (
+      SELECT id, paid_at FROM registrations
+       WHERE lower(email) = lower(${p.email})
+         AND (stripe_session_id = ${p.sid} OR stripe_session_id IS NULL)
+       ORDER BY CASE WHEN stripe_session_id = ${p.sid} THEN 0 ELSE 1 END, created_at DESC
+       LIMIT 1
+    )
+    UPDATE registrations r
        SET paid_at = ${p.paidAt.toISOString()},
            paid_amount = ${p.amount},
            stripe_session_id = ${p.sid}
-     WHERE id = (
-       SELECT id FROM registrations
-        WHERE lower(email) = lower(${p.email})
-          AND (stripe_session_id = ${p.sid} OR stripe_session_id IS NULL)
-        ORDER BY CASE WHEN stripe_session_id = ${p.sid} THEN 0 ELSE 1 END, created_at DESC
-        LIMIT 1
-     )
-     RETURNING id`;
-  return Array.isArray(rows) && rows.length > 0;
+      FROM target
+     WHERE r.id = target.id
+     RETURNING r.first_name, r.last_name, r.stage_name, r.whatsapp, target.paid_at AS previously_paid`;
+  if (!Array.isArray(rows) || rows.length === 0) return null;
+  return rows[0];
+}
+
+function notifyPayment(p, row) {
+  const name = [row.first_name, row.last_name].filter(Boolean).join(' ');
+  const text = [
+    `Nume: ${name || '-'}`,
+    `Nume de scenă: ${row.stage_name || '-'}`,
+    `Email: ${p.email}`,
+    `WhatsApp: ${row.whatsapp || '-'}`,
+    `Pachet: ${p.pachet || '-'}`,
+    `Sumă plătită: ${p.amount != null ? `${p.amount} EUR` : '-'}`,
+    `Data plății: ${p.paidAt.toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest' })}`,
+  ].join('\n');
+  return notifyOrganizer(`Plată confirmată MagicArt Fest: ${row.stage_name || name || p.email}`, text);
 }
 
 async function confirmOne(p) {
@@ -127,7 +145,11 @@ async function confirmOne(p) {
     try {
       const sql = neon(process.env.DATABASE_URL);
       await ensureColumns(sql);
-      inDb = await markPaidInDb(sql, p);
+      const row = await markPaidInDb(sql, p);
+      inDb = Boolean(row);
+      if (row && !row.previously_paid) {
+        await notifyPayment(p, row);
+      }
       if (!inDb) {
         console.error('Plata fara inscriere in baza (email negasit):', p.email, p.sid);
       }

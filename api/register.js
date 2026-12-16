@@ -1,6 +1,7 @@
 // POST /api/register - salvează o înscriere în Neon Postgres și (opțional) notifică organizatorul prin Resend.
 import { neon } from '@neondatabase/serverless';
 import { PLATA, ensureBrevoAttributes, brevoUpsert } from './_brevo.js';
+import { notifyOrganizer } from './_notify.js';
 
 // --- Rate limiting simplu în memorie, per IP ---
 // NOTĂ: best-effort - Map-ul trăiește doar cât trăiește instanța funcției serverless
@@ -133,10 +134,7 @@ async function ensureTable(sql) {
 // Notificare pe email prin Resend - opțională; eșecul ei nu afectează răspunsul.
 // Întoarce true DOAR dacă emailul chiar a plecat: valoarea asta e unul dintre
 // cele trei canale pe care le numărăm ca "înscrierea e salvată undeva".
-async function notifyOrganizer(d) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return false;
-  const from = process.env.NOTIFY_FROM || 'onboarding@resend.dev';
+async function notifyRegistration(d) {
   const text = [
     `Nume: ${d.first_name} ${d.last_name}`,
     `Nume de scenă: ${d.stage_name}`,
@@ -156,24 +154,7 @@ async function notifyOrganizer(d) {
     `Plată: ${PAYMENT_CHOICE_RO[d.payment_choice] || d.payment_choice}`,
   ].join('\n');
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from,
-      to: ['festmagic@yahoo.com', 'contact@magicartfest.eu'],
-      subject: `Înscriere nouă MagicArt Fest: ${d.stage_name}`,
-      text,
-    }),
-  });
-  if (!res.ok) {
-    console.error('Resend notification failed:', res.status, await res.text().catch(() => ''));
-    return false;
-  }
-  return true;
+  return notifyOrganizer(`Înscriere nouă MagicArt Fest: ${d.stage_name}`, text);
 }
 
 export default async function handler(req, res) {
@@ -232,7 +213,7 @@ export default async function handler(req, res) {
   // copie de siguranta daca baza de date n-a raspuns.
   let emailed = false;
   try {
-    emailed = await notifyOrganizer(data);
+    emailed = await notifyRegistration(data);
   } catch (err) {
     console.error('Organizer notification failed:', err);
   }

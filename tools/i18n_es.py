@@ -254,7 +254,7 @@ T = {
 
     "contact": {
         "title": "Contacto - MagicArt Fest 2027",
-        "description": "Contacta con el equipo de MagicArt Fest: WhatsApp +40 729 290 290, festmagic@yahoo.com. Calle Republicii, Buhuși, Bacău.",
+        "description": "Contacta con el equipo de MagicArt Fest: WhatsApp +40 729 290 290, contact@magicartfest.eu. Calle Republicii, Buhuși, Bacău.",
         "hero_tag": "Contacto",
         "hero_title": "Ponte en Contacto",
         "info_title": "Información de Contacto",

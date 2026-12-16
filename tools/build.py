@@ -106,7 +106,7 @@ def head(t, page, title, description, extra_jsonld=""):
         "name": "Asociația Magic Art (A.M.A.)",
         "url": SITE,
         "logo": SITE + "/images/logo-ama.png",
-        "email": "festmagic@yahoo.com",
+        "email": "contact@magicartfest.eu",
         "telephone": "+40729290290",
         "address": {"@type": "PostalAddress", "streetAddress": "Strada Republicii", "addressLocality": "Buhuși", "postalCode": "605100", "addressRegion": "Bacău", "addressCountry": "RO"},
         "sameAs": [
@@ -1129,13 +1129,13 @@ def page_contact(t):
                                 <span>+40 729 290 290</span>
                             </div>
                         </a>
-                        <a href="mailto:festmagic@yahoo.com" class="contact-method">
+                        <a href="mailto:contact@magicartfest.eu" class="contact-method">
                             <div class="contact-icon">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                             </div>
                             <div>
                                 <strong>Email</strong>
-                                <span>festmagic@yahoo.com</span>
+                                <span>contact@magicartfest.eu</span>
                             </div>
                         </a>
                         <div class="contact-method">

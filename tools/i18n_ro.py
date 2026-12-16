@@ -254,7 +254,7 @@ T = {
 
     "contact": {
         "title": "Contact - MagicArt Fest 2027",
-        "description": "Contactează echipa MagicArt Fest: WhatsApp +40 729 290 290, festmagic@yahoo.com. Strada Republicii, Buhuși, Bacău.",
+        "description": "Contactează echipa MagicArt Fest: WhatsApp +40 729 290 290, contact@magicartfest.eu. Strada Republicii, Buhuși, Bacău.",
         "hero_tag": "Contact",
         "hero_title": "Ia Legătura",
         "info_title": "Informații de Contact",
