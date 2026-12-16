@@ -164,7 +164,7 @@ async function notifyOrganizer(d) {
     },
     body: JSON.stringify({
       from,
-      to: ['festmagic@yahoo.com'],
+      to: ['festmagic@yahoo.com', 'contact@magicartfest.eu'],
       subject: `Înscriere nouă MagicArt Fest: ${d.stage_name}`,
       text,
     }),
